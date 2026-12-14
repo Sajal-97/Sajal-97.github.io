@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sajal Mondal — Computer Science &amp; Engineering, Khulna University</title>
+  <meta name="description" content="Personal academic website of Sajal Mondal, final-year B.Sc. CSE student at Khulna University. Research in AI for healthcare &amp; mental health, low-resource Bangla NLP, causal ML, agentic AI, and wearable sensing." />
+
+  <!-- Google Fonts: Inter, Source Serif 4, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       Design Tokens & Theme Variables
+       ========================================================================== */
+    :root {
+      --bg-page: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-code: #f1f5f9;
+      --bg-pill: #eff6ff;
+      --bg-nav: rgba(255, 255, 255, 0.88);
+
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+
+      --accent: #1d4ed8;
+      --accent-hover: #1e3a8a;
+      --accent-soft: #dbeafe;
+
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --badge-accepted-bg: #ecfdf5;
+      --badge-accepted-text: #047857;
+      --badge-accepted-border: #a7f3d0;
+
+      --badge-review-bg: #fffbeb;
+      --badge-review-text: #b45309;
+      --badge-review-border: #fde68a;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --max-width: 920px;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0b1120;
+      --bg-subtle: #111827;
+      --bg-card: #111827;
+      --bg-code: #1e293b;
+      --bg-pill: rgba(59, 130, 246, 0.14);
+      --bg-nav: rgba(11, 17, 32, 0.88);
+
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --accent: #60a5fa;
+      --accent-hover: #93c5fd;
+      --accent-soft: rgba(59, 130, 246, 0.18);
+
+      --border: #1e293b;
+      --border-strong: #334155;
+
+      --badge-accepted-bg: rgba(16, 185, 129, 0.14);
+      --badge-accepted-text: #34d399;
+      --badge-accepted-border: rgba(16, 185, 129, 0.32);
+
+      --badge-review-bg: rgba(245, 158, 11, 0.14);
+      --badge-review-text: #fbbf24;
+      --badge-review-border: rgba(245, 158, 11, 0.32);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    /* ==========================================================================
+       Base & Reset
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-secondary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    h1, h2, h3 {
+      color: var(--text-primary);
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    p {
+      margin: 0 0 0.85rem;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* ==========================================================================
+       Sticky Top Navigation
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--bg-nav);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 60px;
+      gap: 1rem;
+    }
+
+    .nav-brand {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .nav-brand:hover {
+      text-decoration: none;
+      color: var(--accent);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .nav-links a {
+      display: inline-block;
+      padding: 0.4rem 0.65rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent);
+      background-color: var(--bg-pill);
+      text-decoration: none;
+    }
+
+    .theme-toggle,
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--bg-card);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .theme-toggle:hover,
+    .menu-toggle:hover {
+      border-color: var(--border-strong);
+      color: var(--accent);
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    /* ==========================================================================
+       Section Layout
+       ========================================================================== */
+    main {
+      padding-bottom: 4rem;
+    }
+
+    section {
+      padding: 2.75rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    /* ==========================================================================
+       Hero / About Section
+       ========================================================================== */
+    .hero-section {
+      padding-top: 3rem;
+      padding-bottom: 2.75rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 188px;
+      gap: 2.25rem;
+      align-items: start;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background-color: var(--bg-pill);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      margin-bottom: 0.9rem;
+      border: 1px solid var(--accent-soft);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .hero-name {
+      font-family: var(--font-serif);
+      font-size: 2.45rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-bio {
+      font-size: 0.965rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.35rem;
+    }
+
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .icon-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.42rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 0.835rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .icon-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: var(--bg-pill);
+      text-decoration: none;
+    }
+
+    .icon-link.primary {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .icon-link.primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .icon-link svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Portrait & Key Stats */
+    .portrait-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .portrait-frame {
+      width: 160px;
+      height: 160px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, var(--bg-pill), var(--bg-subtle));
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .portrait-monogram {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      font-family: var(--font-serif);
+      font-size: 2.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      user-select: none;
+    }
+
+    .portrait-frame.fallback img {
+      display: none;
+    }
+
+    .portrait-frame.fallback .portrait-monogram {
+      display: flex;
+    }
+
+    .key-stats {
+      width: 100%;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.65rem 0.75rem;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+    }
+
+    .key-stat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    .key-stat-label {
+      color: var(--text-muted);
+    }
+
+    .key-stat-value {
+      font-family: var(--font-mono);
+      font-weight: 500;
+      color: var(--text-primary);
+      font-size: 0.75rem;
+    }
+
+    /* Research Interests Strip */
+    .interests-strip {
+      margin-top: 1.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .interests-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-right: 0.35rem;
+    }
+
+    .interest-tag {
+      font-size: 0.81rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    /* ==========================================================================
+       Publications Section
+       ========================================================================== */
+    .filter-tabs {
+      display: inline-flex;
+      gap: 0.35rem;
+      background-color: var(--bg-subtle);
+      padding: 0.25rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .filter-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.32rem 0.75rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .filter-btn.active {
+      background-color: var(--bg-card);
+      color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .pub-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pub-card.hidden {
+      display: none;
+    }
+
+    .pub-meta-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .badge-accepted {
+      background-color: var(--badge-accepted-bg);
+      color: var(--badge-accepted-text);
+      border-color: var(--badge-accepted-border);
+    }
+
+    .badge-review {
+      background-color: var(--badge-review-bg);
+      color: var(--badge-review-text);
+      border-color: var(--badge-review-border);
+    }
+
+    .pub-title {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .pub-authors {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.25rem;
+    }
+
+    .pub-authors strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .pub-venue {
+      font-size: 0.86rem;
+      font-style: italic;
+      color: var(--text-muted);
+      margin-bottom: 0.65rem;
+    }
+
+    .pub-highlight {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.85rem;
+    }
+
+    .pub-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .pub-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.68rem;
+      font-family: var(--font-sans);
+      font-size: 0.79rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pub-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: var(--bg-pill);
+      text-decoration: none;
+    }
+
+    .pub-btn.btn-pdf {
+      color: var(--accent);
+      border-color: var(--accent-soft);
+      background-color: var(--bg-pill);
+    }
+
+    .pub-btn.btn-pdf:hover {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .pub-btn svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .pub-panel {
+      display: none;
+      margin-top: 0.85rem;
+      padding: 0.9rem 1rem;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.865rem;
+    }
+
+    .pub-panel.open {
+      display: block;
+    }
+
+    .bibtex-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+    }
+
+    .bibtex-label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .bibtex-code {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      line-height: 1.55;
+      color: var(--text-primary);
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-x: auto;
+    }
+
+    .ieee-footnote {
+      margin-top: 0.75rem;
+      padding-top: 0.6rem;
+      border-top: 1px dashed var(--border);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       Research Experience Section
+       ========================================================================== */
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.65rem;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .timeline-date {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      padding-top: 0.18rem;
+    }
+
+    .timeline-title {
+      font-size: 1.03rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .timeline-sub {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 0.55rem;
+    }
+
+    .timeline-bullets {
+      font-size: 0.915rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    /* ==========================================================================
+       Selected Projects Grid
+       ========================================================================== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .project-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .project-name {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .project-desc {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.9rem;
+    }
+
+    .project-stack {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent);
+      background-color: var(--bg-pill);
+      padding: 0.24rem 0.55rem;
+      border-radius: 4px;
+      display: inline-block;
+      align-self: flex-start;
+    }
+
+    .more-link-wrap {
+      margin-top: 1.15rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       Education, Honors & Leadership (Two-Column)
+       ========================================================================== */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.25rem;
+      align-items: start;
+    }
+
+    .subsection-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .edu-list,
+    .compact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .edu-item {
+      border-left: 2px solid var(--border-strong);
+      padding-left: 0.95rem;
+    }
+
+    .edu-date {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 0.15rem;
+    }
+
+    .edu-degree {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .edu-inst {
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.2rem;
+    }
+
+    .edu-detail {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .compact-item {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+      align-items: baseline;
+    }
+
+    .compact-date {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .right-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    /* ==========================================================================
+       Technical Skills Matrix
+       ========================================================================== */
+    .skills-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 1px solid var(--border);
+    }
+
+    .skills-table tr {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .skills-table th,
+    .skills-table td {
+      padding: 0.72rem 0.5rem;
+      text-align: left;
+      vertical-align: top;
+      font-size: 0.9rem;
+    }
+
+    .skills-table th {
+      width: 210px;
+      font-weight: 600;
+      color: var(--text-primary);
+      padding-left: 0;
+    }
+
+    .skills-table td {
+      color: var(--text-secondary);
+      padding-right: 0;
+    }
+
+    /* ==========================================================================
+       References & Footer
+       ========================================================================== */
+    .refs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .ref-card {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.05rem 1.2rem;
+    }
+
+    .ref-name {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .ref-role {
+      font-size: 0.855rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.35rem;
+    }
+
+    .ref-email {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background-color: var(--bg-subtle);
+      padding: 2rem 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.15rem;
+      align-items: center;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    /* ==========================================================================
+       Toast Notification (BibTeX Copy Confirmation)
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background-color: var(--text-primary);
+      color: var(--bg-page);
+      padding: 0.6rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       Responsive Breakpoints
+       ========================================================================== */
+    @media (max-width: 780px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .portrait-col {
+        order: -1;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+      }
+
+      .portrait-frame {
+        width: 104px;
+        height: 104px;
+        flex-shrink: 0;
+      }
+
+      .portrait-monogram {
+        font-size: 2rem;
+      }
+
+      .key-stats {
+        max-width: 240px;
+      }
+
+      .hero-name {
+        font-size: 2rem;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .two-col-grid {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+      }
+
+      .refs-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-table th,
+      .skills-table td {
+        display: block;
+        width: 100%;
+        padding: 0.35rem 0;
+      }
+
+      .skills-table th {
+        padding-top: 0.75rem;
+      }
+
+      .skills-table td {
+        padding-bottom: 0.75rem;
+      }
+
+      /* Mobile Navigation Drawer */
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        background-color: var(--bg-page);
+        border-bottom: 1px solid var(--border);
+        padding: 0.75rem 1.25rem;
+        gap: 0.25rem;
+        box-shadow: var(--shadow-md);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+    }
+
+    /* ==========================================================================
+       Print Stylesheet
+       ========================================================================== */
+    @media print {
+      .site-header,
+      .filter-tabs,
+      .pub-actions,
+      .toast,
+      .more-link-wrap {
+        display: none !important;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        font-size: 11pt;
+      }
+
+      section {
+        padding: 1.25rem 0;
+        break-inside: avoid;
+      }
+
+      .pub-card,
+      .project-card,
+      .ref-card {
+        box-shadow: none !important;
+        border-color: #cbd5e1 !important;
+        break-inside: avoid;
+      }
+
+      a {
+        color: #111827 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Minimal Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#about" class="nav-brand">Sajal Mondal</a>
+
+      <div class="nav-right">
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-links" id="navLinks">
+            <li><a href="#about" class="active">About</a></li>
+            <li><a href="#publications">Publications</a></li>
+            <li><a href="#research">Research</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#background">Background</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <!-- Light / Dark Theme Toggle -->
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle Light/Dark Mode">
+          <svg id="sunIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="moonIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. HERO / ABOUT SECTION -->
+    <section id="about" class="hero-section">
+      <div class="hero-grid">
+        <div>
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            Prospective Funded MSc / MASc (Thesis) Student &middot; Fall 2027 / Winter 2028
+          </div>
+
+          <h1 class="hero-name">Sajal Mondal</h1>
+          <p class="hero-subtitle">Final-Year B.Sc. Student in Computer Science and Engineering, Khulna University, Bangladesh</p>
+
+          <p class="hero-bio">
+            I am a final-year undergraduate in Computer Science and Engineering at Khulna University (CGPA 3.96/4.00, ranked 2nd in class; expected graduation July 2027). My research focuses on AI for healthcare and mental health, low-resource NLP (Bangla), causal machine learning for public policy, agentic human-in-the-loop AI systems, and cross-device transfer learning for wearable sensing. I am currently working on my undergraduate thesis, <em>AutoPolicy</em>, under the supervision of Prof. Rameswar Debnath.
+          </p>
+
+          <div class="hero-links">
+            <a href="mailto:sajal230205@cseku.ac.bd" class="icon-link primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              Email
+            </a>
+            <a href="cv/Sajal_Mondal_CV.pdf" target="_blank" rel="noopener noreferrer" class="icon-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              CV (PDF)
+            </a>
+            <a href="https://github.com/Sajal-97" target="_blank" rel="noopener noreferrer" class="icon-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              GitHub
+            </a>
+            <a href="https://orcid.org/0009-0002-0017-7968" target="_blank" rel="noopener noreferrer" class="icon-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9 10v6"/><circle cx="9" cy="7.5" r=".5" fill="currentColor"/><path d="M13 10h2a3 3 0 0 1 0 6h-2v-6Z"/></svg>
+              ORCID
+            </a>
+            <a href="https://www.researchgate.net/profile/Sajal-Mondal-5" target="_blank" rel="noopener noreferrer" class="icon-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+              ResearchGate
+            </a>
+            <a href="https://www.linkedin.com/in/sajal-mondal-74729036a" target="_blank" rel="noopener noreferrer" class="icon-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+              LinkedIn
+            </a>
+          </div>
+        </div>
+
+        <!-- Portrait & Compact Stats -->
+        <aside class="portrait-col">
+          <div class="portrait-frame" id="portraitFrame">
+            <img src="photo.jpg" alt="Portrait of Sajal Mondal" onerror="document.getElementById('portraitFrame').classList.add('fallback');" />
+            <div class="portrait-monogram" aria-hidden="true">SM</div>
+          </div>
+
+          <div class="key-stats">
+            <div class="key-stat-row">
+              <span class="key-stat-label">CGPA</span>
+              <span class="key-stat-value">3.96 / 4.00</span>
+            </div>
+            <div class="key-stat-row">
+              <span class="key-stat-label">Rank</span>
+              <span class="key-stat-value">2nd in Class</span>
+            </div>
+            <div class="key-stat-row">
+              <span class="key-stat-label">Location</span>
+              <span class="key-stat-value">Khulna, BD</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Research Interests Strip -->
+      <div class="interests-strip" aria-label="Research Interests">
+        <span class="interests-label">Research Interests</span>
+        <span class="interest-tag">Low-Resource NLP (Bangla)</span>
+        <span class="interest-tag">AI for Healthcare &amp; Mental Health</span>
+        <span class="interest-tag">Causal Machine Learning</span>
+        <span class="interest-tag">Agentic &amp; Human-in-the-Loop AI</span>
+        <span class="interest-tag">Transfer Learning &amp; Wearable Sensing</span>
+      </div>
+    </section>
+
+    <!-- 2. PUBLICATIONS & MANUSCRIPTS -->
+    <section id="publications">
+      <div class="section-header">
+        <h2 class="section-title">Publications &amp; Manuscripts</h2>
+        <div class="filter-tabs" role="tablist" aria-label="Filter publications">
+          <button class="filter-btn active" type="button" data-filter="all" role="tab" aria-selected="true">All (3)</button>
+          <button class="filter-btn" type="button" data-filter="accepted" role="tab" aria-selected="false">Accepted (1)</button>
+          <button class="filter-btn" type="button" data-filter="review" role="tab" aria-selected="false">Under Review (2)</button>
+        </div>
+      </div>
+
+      <div class="pub-list">
+        <!-- Paper 1: Accepted -->
+        <article class="pub-card" data-status="accepted">
+          <div class="pub-meta-top">
+            <span class="status-badge badge-accepted">Accepted &middot; ICCIT 2026</span>
+          </div>
+          <h3 class="pub-title">PsyBangla: Mental Health Concern Classification on Real-World Bangla Counseling Data</h3>
+          <p class="pub-authors"><strong>Sajal Mondal</strong>, Md Abdullah Al Mahin, Sohana Rahman Tuly, and Prokash Chondra Adhikary</p>
+          <p class="pub-venue">29th International Conference on Computer and Information Technology (ICCIT), 2026</p>
+          <p class="pub-highlight">Curated 575 psychologist-validated real-world Bangla counseling letters and benchmarked BanglaBERT under leakage-free 5-fold cross-validation (0.752 macro-F1; 0.759 suicidal ideation recall).</p>
+
+          <div class="pub-actions">
+            <a href="papers/psybangla-iccit2026.pdf" target="_blank" rel="noopener noreferrer" class="pub-btn btn-pdf">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+              PDF
+            </a>
+            <button type="button" class="pub-btn" data-toggle="abs-1">Abstract</button>
+            <button type="button" class="pub-btn" data-toggle="bib-1">BibTeX</button>
+          </div>
+
+          <div class="pub-panel" id="abs-1">
+            <strong>Abstract:</strong> Mental health support in low-resource languages such as Bangla remains severely underserved by clinical NLP systems. In collaboration with a practicing psychologist, we introduce <em>PsyBangla</em>, a curated dataset of 575 real-world Bangla counseling letters annotated across primary mental-health concern categories including high-risk suicidal ideation. We systematically evaluate class-imbalance handling strategies and transformer architectures under strict leakage-free 5-fold cross-validation, demonstrating that BanglaBERT achieves 0.752 macro-F1 and 0.759 recall on suicidal ideation cases.
+          </div>
+
+          <div class="pub-panel" id="bib-1">
+            <div class="bibtex-header">
+              <span class="bibtex-label">BibTeX Citation</span>
+              <button type="button" class="pub-btn copy-bib-btn" data-bib-target="bib-code-1">Copy BibTeX</button>
+            </div>
+            <pre class="bibtex-code" id="bib-code-1">@inproceedings{mondal2026psybangla,
+  author    = {Mondal, Sajal and Mahin, Md Abdullah Al and Tuly, Sohana Rahman and Adhikary, Prokash Chondra},
+  title     = {PsyBangla: Mental Health Concern Classification on Real-World Bangla Counseling Data},
+  booktitle = {Proceedings of the 29th International Conference on Computer and Information Technology (ICCIT)},
+  year      = {2026}
+}</pre>
+          </div>
+
+          <p class="ieee-footnote">Author-accepted manuscript. &copy; 2026 IEEE. Personal use of this material is permitted.</p>
+        </article>
+
+        <!-- Paper 2: Under Review -->
+        <article class="pub-card" data-status="review">
+          <div class="pub-meta-top">
+            <span class="status-badge badge-review">Under Review &middot; ICEEICT 2027</span>
+          </div>
+          <h3 class="pub-title">Source Pretraining and Target Calibration: A Grouped Cross-Validation Study of Transfer Learning for Fall Detection</h3>
+          <p class="pub-authors">Md Abdullah Al Mahin, Joydeb Gan Prokas, <strong>Sajal Mondal</strong>, and Abdullah Al Noman</p>
+          <p class="pub-venue">7th International Conference on Electrical Engineering and Information &amp; Communication Technology (ICEEICT), 2027</p>
+          <p class="pub-highlight">Evaluated wearable-to-smartphone fall-detection transfer under grouped cross-validation, showing few-shot target calibration consistently outperforms unsupervised domain adaptation.</p>
+
+          <div class="pub-actions">
+            <a href="mailto:sajal230205@cseku.ac.bd?subject=Manuscript%20Request%3A%20Transfer%20Learning%20for%20Fall%20Detection%20(ICEEICT%202027)" class="pub-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              Manuscript on Request
+            </a>
+            <button type="button" class="pub-btn" data-toggle="abs-2">Abstract</button>
+            <button type="button" class="pub-btn" data-toggle="bib-2">BibTeX</button>
+          </div>
+
+          <div class="pub-panel" id="abs-2">
+            <strong>Abstract:</strong> Deploying inertial fall-detection models across heterogeneous consumer hardware remains challenging due to sensor placement and device-level domain shift. Using strict subject-grouped cross-validation to prevent data leakage, we benchmark transfer learning from waist-worn inertial sensors to smartphone accelerometers. Our empirical study shows that source pretraining combined with lightweight few-shot target calibration consistently outperforms unsupervised domain adaptation baselines.
+          </div>
+
+          <div class="pub-panel" id="bib-2">
+            <div class="bibtex-header">
+              <span class="bibtex-label">BibTeX Citation</span>
+              <button type="button" class="pub-btn copy-bib-btn" data-bib-target="bib-code-2">Copy BibTeX</button>
+            </div>
+            <pre class="bibtex-code" id="bib-code-2">@inproceedings{mahin2027source,
+  author    = {Mahin, Md Abdullah Al and Prokas, Joydeb Gan and Mondal, Sajal and Noman, Abdullah Al},
+  title     = {Source Pretraining and Target Calibration: A Grouped Cross-Validation Study of Transfer Learning for Fall Detection},
+  booktitle = {7th International Conference on Electrical Engineering and Information \& Communication Technology (ICEEICT)},
+  year      = {2027},
+  note      = {Under Review}
+}</pre>
+          </div>
+        </article>
+
+        <!-- Paper 3: Submitted -->
+        <article class="pub-card" data-status="review">
+          <div class="pub-meta-top">
+            <span class="status-badge badge-review">Submitted &middot; ICCIT 2026</span>
+          </div>
+          <h3 class="pub-title">From Classification Head to Generative Tag: An Empirical Study on Strategy-Aware Bengali Mental-Health Dialogue Generation</h3>
+          <p class="pub-authors"><strong>Sajal Mondal</strong>, Md Abdullah Al Mahin, and Sohana Rahman Tuly</p>
+          <p class="pub-venue">29th International Conference on Computer and Information Technology (ICCIT), 2026</p>
+          <p class="pub-highlight">Created a psychologist-verified Bangla version of ESConv and fine-tuned Gemma-3 for strategy-aware multi-turn empathetic support dialogue.</p>
+
+          <div class="pub-actions">
+            <a href="mailto:sajal230205@cseku.ac.bd?subject=Preprint%20Request%3A%20Strategy-Aware%20Bengali%20Mental-Health%20Dialogue%20(ICCIT%202026)" class="pub-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              Preprint on Request
+            </a>
+            <button type="button" class="pub-btn" data-toggle="abs-3">Abstract</button>
+            <button type="button" class="pub-btn" data-toggle="bib-3">BibTeX</button>
+          </div>
+
+          <div class="pub-panel" id="abs-3">
+            <strong>Abstract:</strong> Empathetic emotional support dialogue requires structured counseling strategies rather than unconstrained text generation, yet low-resource languages lack validated multi-turn benchmarks. We construct a psychologist-verified Bangla adaptation of ESConv and empirically compare explicit classification heads against generative strategy tags when fine-tuning Gemma-3 for strategy-aware multi-turn empathetic support dialogue.
+          </div>
+
+          <div class="pub-panel" id="bib-3">
+            <div class="bibtex-header">
+              <span class="bibtex-label">BibTeX Citation</span>
+              <button type="button" class="pub-btn copy-bib-btn" data-bib-target="bib-code-3">Copy BibTeX</button>
+            </div>
+            <pre class="bibtex-code" id="bib-code-3">@inproceedings{mondal2026strategy,
+  author    = {Mondal, Sajal and Mahin, Md Abdullah Al and Tuly, Sohana Rahman},
+  title     = {From Classification Head to Generative Tag: An Empirical Study on Strategy-Aware Bengali Mental-Health Dialogue Generation},
+  booktitle = {29th International Conference on Computer and Information Technology (ICCIT)},
+  year      = {2026},
+  note      = {Submitted}
+}</pre>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. RESEARCH EXPERIENCE -->
+    <section id="research">
+      <div class="section-header">
+        <h2 class="section-title">Research Experience</h2>
+      </div>
+
+      <div class="timeline-list">
+        <div class="timeline-item">
+          <div class="timeline-date">2026 &ndash; Present</div>
+          <div>
+            <h3 class="timeline-title">Undergraduate Thesis: AutoPolicy</h3>
+            <p class="timeline-sub">Supervisor: Prof. Rameswar Debnath, Khulna University</p>
+            <ul class="timeline-bullets">
+              <li>Building an agentic AI decision-support system that helps policy officers decide which programmes to fund&mdash;and for which groups&mdash;under limited budgets, accepting queries in plain English or Bangla.</li>
+              <li>Combines a local LLM agent (Qwen3 via Ollama) for query interpretation and analysis planning with causal machine learning (causal forests, doubly robust estimation, budget-constrained policy learning) and robustness checks that refuse weak or fragile evidence.</li>
+              <li>Privacy-first and human-in-the-loop: operates fully offline without exposing raw data rows to the LLM, enforces two officer approval checkpoints, and is evaluated on pooled BDHS 2017&ndash;18 and 2022 data.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">2026</div>
+          <div>
+            <h3 class="timeline-title">Bangla Mental-Health NLP</h3>
+            <p class="timeline-sub">Collaboration with Prof. Prokash Chondra Adhikary (Practicing Psychologist, Good Health Clinic &amp; Diagnostic, Khulna)</p>
+            <ul class="timeline-bullets">
+              <li>Built a dataset of 575 real Bangla counseling letters (<em>PsyBangla</em>) and a BanglaBERT classifier that categorizes concerns and flags high-risk suicidal ideation (0.752 macro-F1, 0.759 suicidal ideation recall).</li>
+              <li>Constructed a psychologist-verified Bangla adaptation of ESConv and fine-tuned Gemma-3 for multi-turn strategy-aware emotional support.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">2026</div>
+          <div>
+            <h3 class="timeline-title">Cross-Device Fall Detection</h3>
+            <p class="timeline-sub">Co-author, Khulna University</p>
+            <ul class="timeline-bullets">
+              <li>Evaluated cross-device generalization of fall-detection models from waist-worn inertial sensors to smartphones under strict grouped cross-validation, demonstrating that few-shot target calibration outperforms unsupervised domain adaptation.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SELECTED PROJECTS -->
+    <section id="projects">
+      <div class="section-header">
+        <h2 class="section-title">Selected Projects</h2>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card">
+          <div>
+            <h3 class="project-name">SportoStream</h3>
+            <p class="project-desc">Live-streaming and score-tracking desktop application for cricket matches, co-developed and deployed to stream Khulna University's cricket tournament.</p>
+          </div>
+          <span class="project-stack">C++ &middot; Qt &middot; SQLite</span>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <h3 class="project-name">NewsMania</h3>
+            <p class="project-desc">Mobile news application delivering national and international coverage with channel-based subscriptions for topic-specific notifications.</p>
+          </div>
+          <span class="project-stack">Flutter &middot; Dart &middot; Android</span>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <h3 class="project-name">Smart Blind Stick</h3>
+            <p class="project-desc">Assistive navigation prototype integrating ultrasonic obstacle sensing, water detection, and GPS localization for visually impaired users.</p>
+          </div>
+          <span class="project-stack">ESP32 &middot; C++ &middot; Sensors</span>
+        </article>
+      </div>
+
+      <p class="more-link-wrap">
+        <a href="https://github.com/Sajal-97" target="_blank" rel="noopener noreferrer">View more repositories on GitHub &rarr;</a>
+      </p>
+    </section>
+
+    <!-- 5. EDUCATION, HONORS & LEADERSHIP -->
+    <section id="background">
+      <div class="section-header">
+        <h2 class="section-title">Education, Honors &amp; Leadership</h2>
+      </div>
+
+      <div class="two-col-grid">
+        <!-- Left: Education -->
+        <div>
+          <h3 class="subsection-title">Education</h3>
+          <div class="edu-list">
+            <div class="edu-item">
+              <div class="edu-date">2023 &ndash; Present</div>
+              <div class="edu-degree">B.Sc. in Computer Science and Engineering</div>
+              <div class="edu-inst">Khulna University, Khulna, Bangladesh</div>
+              <div class="edu-detail">CGPA: 3.96 / 4.00 (2nd in class after 6 of 8 terms) &middot; Expected graduation: July 2027 &middot; Thesis Advisor: Prof. Rameswar Debnath</div>
+            </div>
+
+            <div class="edu-item">
+              <div class="edu-date">2022</div>
+              <div class="edu-degree">Higher Secondary Certificate (HSC), Science Group</div>
+              <div class="edu-inst">Khulna Public College, Khulna</div>
+              <div class="edu-detail">GPA: 5.00 / 5.00</div>
+            </div>
+
+            <div class="edu-item">
+              <div class="edu-date">2020</div>
+              <div class="edu-degree">Secondary School Certificate (SSC), Science Group</div>
+              <div class="edu-inst">Kalikapur Choukuni High School</div>
+              <div class="edu-detail">GPA: 5.00 / 5.00</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Scholarships & Teaching/Leadership -->
+        <div class="right-stack">
+          <div>
+            <h3 class="subsection-title">Scholarships &amp; Honors</h3>
+            <div class="compact-list">
+              <div class="compact-item">
+                <span class="compact-date">2026</span>
+                <span><strong>Khulna University Merit Scholarship</strong></span>
+              </div>
+              <div class="compact-item">
+                <span class="compact-date">2022</span>
+                <span><strong>HSC Scholarship</strong>, Board of Intermediate and Secondary Education, Jashore</span>
+              </div>
+              <div class="compact-item">
+                <span class="compact-date">2020</span>
+                <span><strong>SSC Scholarship</strong>, Board of Intermediate and Secondary Education, Jashore</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="subsection-title">Teaching &amp; Leadership</h3>
+            <div class="compact-list">
+              <div class="compact-item">
+                <span class="compact-date">2023 &ndash; Pres.</span>
+                <span><strong>Secretary for Climate Awareness</strong> &mdash; Alliance for Marginal People (non-profit, Koyra, Khulna), supporting rural and marginalized communities of Koyra.</span>
+              </div>
+              <div class="compact-item">
+                <span class="compact-date">2023 &ndash; Pres.</span>
+                <span><strong>Private Tutor</strong> &mdash; Physics, Chemistry, Mathematics, and ICT for Higher Secondary (HSC) students.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. TECHNICAL SKILLS -->
+    <section id="skills">
+      <div class="section-header">
+        <h2 class="section-title">Technical Skills</h2>
+      </div>
+
+      <table class="skills-table">
+        <tbody>
+          <tr>
+            <th scope="row">Programming Languages</th>
+            <td>Python, C++, Java, Dart, SQL, LaTeX</td>
+          </tr>
+          <tr>
+            <th scope="row">ML / DL Frameworks</th>
+            <td>PyTorch, TensorFlow / Keras, TFLite, Hugging Face Transformers, TRL, QLoRA / PEFT, scikit-learn, SHAP, OpenCV</td>
+          </tr>
+          <tr>
+            <th scope="row">Research Methods</th>
+            <td>Transfer Learning, LLM Fine-Tuning, Domain Adaptation, Causal ML (Causal Forests, R-Learner, Policy Trees), Explainable AI</td>
+          </tr>
+          <tr>
+            <th scope="row">Tools &amp; Platforms</th>
+            <td>Git / GitHub, VS Code, Jupyter, WSL, Flutter, Ollama</td>
+          </tr>
+          <tr>
+            <th scope="row">Spoken Languages</th>
+            <td>Bangla (Native), English (Fluent), Hindi (Fluent)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 7. REFERENCES & CONTACT -->
+    <section id="contact">
+      <div class="section-header">
+        <h2 class="section-title">Academic References</h2>
+      </div>
+
+      <div class="refs-grid">
+        <div class="ref-card">
+          <div class="ref-name">Dr. Rameswar Debnath</div>
+          <div class="ref-role">Professor, Computer Science and Engineering Discipline, Khulna University, Khulna, Bangladesh</div>
+          <a href="mailto:rdebnath@cse.ku.ac.bd" class="ref-email">rdebnath@cse.ku.ac.bd</a>
+        </div>
+
+        <div class="ref-card">
+          <div class="ref-name">Dr. Manishankar Mondal</div>
+          <div class="ref-role">Professor, Computer Science and Engineering Discipline, Khulna University, Khulna, Bangladesh</div>
+          <a href="mailto:mshankar@cseku.ac.bd" class="ref-email">mshankar@cseku.ac.bd</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Clean Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <a href="mailto:sajal230205@cseku.ac.bd">sajal230205@cseku.ac.bd</a>
+        <span>&middot;</span>
+        <a href="tel:+8801845997438">+880 1845 997438</a>
+        <span>&middot;</span>
+        <a href="https://github.com/Sajal-97" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://orcid.org/0009-0002-0017-7968" target="_blank" rel="noopener noreferrer">ORCID</a>
+        <a href="https://www.researchgate.net/profile/Sajal-Mondal-5" target="_blank" rel="noopener noreferrer">ResearchGate</a>
+        <a href="https://www.linkedin.com/in/sajal-mondal-74729036a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+      <div>&copy; 2026 Sajal Mondal &middot; Last updated December 2026</div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">BibTeX copied to clipboard</div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. Light / Dark Theme Toggle (defaults to Light, saved in localStorage)
+         ---------------------------------------------------------------------- */
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const sunIcon = document.getElementById('sunIcon');
+      const moonIcon = document.getElementById('moonIcon');
+
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        const isDark = theme === 'dark';
+        sunIcon.style.display = isDark ? 'block' : 'none';
+        moonIcon.style.display = isDark ? 'none' : 'block';
+      }
+
+      try {
+        const savedTheme = localStorage.getItem('sajal-site-theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          applyTheme(savedTheme);
+        } else {
+          applyTheme('light');
+        }
+      } catch (err) {
+        applyTheme('light');
+      }
+
+      themeToggle.addEventListener('click', function () {
+        const nextTheme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(nextTheme);
+        try {
+          localStorage.setItem('sajal-site-theme', nextTheme);
+        } catch (err) {
+          // Ignore storage restrictions
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         2. Mobile Navigation Drawer
+         ---------------------------------------------------------------------- */
+      const menuToggle = document.getElementById('menuToggle');
+      const navLinks = document.getElementById('navLinks');
+
+      menuToggle.addEventListener('click', function () {
+        const isOpen = navLinks.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      navLinks.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          navLinks.classList.remove('open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         3. Active Navigation Highlight on Scroll
+         ---------------------------------------------------------------------- */
+      const sections = Array.from(document.querySelectorAll('main section[id]'));
+      const navAnchors = Array.from(navLinks.querySelectorAll('a'));
+
+      function updateActiveNav() {
+        const scrollPos = window.scrollY + 110;
+        let currentId = 'about';
+
+        for (let i = 0; i < sections.length; i++) {
+          const sec = sections[i];
+          if (sec.offsetTop <= scrollPos) {
+            currentId = sec.id;
+          }
+        }
+
+        // Map #skills to #background in nav if desired, or keep closest matching nav link
+        navAnchors.forEach(function (a) {
+          const hrefId = a.getAttribute('href').slice(1);
+          a.classList.toggle('active', hrefId === currentId);
+        });
+      }
+
+      window.addEventListener('scroll', updateActiveNav, { passive: true });
+      updateActiveNav();
+
+      /* ----------------------------------------------------------------------
+         4. Publication Filter Tabs (All | Accepted | Under Review)
+         ---------------------------------------------------------------------- */
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const pubCards = document.querySelectorAll('.pub-card');
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const filter = btn.getAttribute('data-filter');
+
+          filterBtns.forEach(function (b) {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+
+          pubCards.forEach(function (card) {
+            const status = card.getAttribute('data-status');
+            const shouldShow = filter === 'all' || status === filter;
+            card.classList.toggle('hidden', !shouldShow);
+          });
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         5. Expandable Abstract & BibTeX Toggles
+         ---------------------------------------------------------------------- */
+      document.querySelectorAll('[data-toggle]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const targetId = btn.getAttribute('data-toggle');
+          const panel = document.getElementById(targetId);
+          if (!panel) return;
+          panel.classList.toggle('open');
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         6. Copy BibTeX to Clipboard + Toast Notification
+         ---------------------------------------------------------------------- */
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('show');
+        }, 2200);
+      }
+
+      function copyTextSafely(text) {
+        try {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand('copy');
+          document.body.removeChild(textarea);
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      document.querySelectorAll('.copy-bib-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const targetId = btn.getAttribute('data-bib-target');
+          const codeEl = document.getElementById(targetId);
+          if (!codeEl) return;
+
+          const copied = copyTextSafely(codeEl.textContent.trim());
+          showToast(copied ? 'BibTeX copied to clipboard' : 'Select and copy BibTeX manually');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
